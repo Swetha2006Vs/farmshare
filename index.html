@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FarmShare – Rent & Share Farm Resources</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+
+<section id="login">
+ <div class="side"><div class="logo">🌾 FarmShare</div>
+  <h1>Grow together.<br>Share every resource.</h1>
+  <p>Rent tractors, tillers, sprayers and more from farmers within 5 km of your field — save money, reduce idle machinery.</p>
+  <div class="pts"><span>🚜 Rent equipment nearby</span><span>📍 Only farmers within 5 km</span><span>🤝 Earn from idle machines</span></div></div>
+ <div class="formwrap"><div class="box">
+  <div class="tabs"><button id="tL" class="on">Login</button><button id="tR">Register</button></div>
+  <div id="regF" class="hide"><label>Full name</label><input id="name" placeholder="e.g. Murugan K"><label>Village / Location</label><input id="vil" placeholder="e.g. Kuthalam"><label>Full farm address (shown to renters/owners for pickup)</label><input id="adr" placeholder="Door no, street, village, pincode"></div>
+  <label>Mobile number</label><input id="ph" type="tel" placeholder="10-digit number" maxlength="10">
+  <label>Password</label><input id="pw" type="password" placeholder="At least 4 characters">
+  <div class="err" id="err"></div>
+  <button class="btn" id="go">Login</button>
+  <p style="font-size:.78rem;color:var(--mut);text-align:center;margin:14px 0 0">Demo: enter any valid mobile number &amp; password.</p>
+ </div></div>
+</section>
+
+<section id="app" class="hide">
+ <header><div class="logo">🌾 FarmShare</div><div class="r"><div class="mode"><button id="mR" class="on">🧑‍🌾 Renter</button><button id="mO">🚜 Owner</button></div><button class="ghost on" id="nB">🔎 Browse</button><button class="ghost" id="nR">📋 My Rentals</button><span id="hi"></span><button class="ghost" id="out">Logout</button></div></header>
+ <div id="browse"><div class="hero"><h2>Equipment near you</h2><p>Showing farmers within <b id="rl">5</b> km of your farm</p>
+  <div class="stats"><div><b id="s1">0</b>Available</div><div><b>5 km</b>Max radius</div><div><b id="s2">0</b>Nearby farmers</div></div></div>
+ <main>
+  <div class="bar">
+   <div><label>Search</label><input id="q" placeholder="Tractor, sprayer..."></div>
+   <div><label>Sort by</label><select id="sort"><option value="d">Nearest first</option><option value="p">Lowest price</option></select></div>
+   <div><label>Radius: <b id="rv">5</b> km</label><input id="rad" type="range" min="1" max="5" step="0.5" value="5"></div>
+   <button class="btn" id="reset">Reset</button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+ </main></div>
+ <div id="equip" class="hide"><main style="padding-top:24px"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><h2 style="margin:0">🚜 My Equipment</h2><p style="color:var(--mut);margin:4px 0 0">Lend equipment to farmers within 5 km and see who has it.</p></div><button class="btn" id="add2" style="width:auto;margin:0">+ List equipment</button></div><div class="grid" id="eg" style="margin-top:18px"></div></main></div>
+ <div id="rentals" class="hide"><main style="padding-top:24px">
+  <h2 id="rh" style="margin:0 0 4px"></h2><p id="rp" style="color:var(--mut);margin:0 0 16px"></p>
+  <div class="chips" id="sf"></div><div id="rlist"></div>
+ </main></div>
+</section>
+<div class="modal hide" id="rq"><div class="box"><h3 style="margin-top:0">Request to rent</h3><p id="rqn" style="margin:0;color:var(--mut)"></p>
+ <label>Start date</label><input id="rd" type="date"><label>Number of days</label><input id="rn" type="number" min="1" max="30" value="1">
+ <p style="font-size:1.1rem">Total: <b class="price" id="rt"></b></p>
+ <button class="btn" id="rs">Send request</button><button class="ghost" id="rx" style="width:100%;margin-top:8px;color:var(--tx);background:var(--g3)">Cancel</button></div></div>
+
+<div class="modal hide" id="modal"><div class="box">
+ <h3 style="margin-top:0">List your equipment</h3>
+ <label>Name</label><input id="mn" placeholder="e.g. Mahindra 575 Tractor">
+ <label>Category</label><select id="mc"></select>
+ <label>Price per day (₹)</label><input id="mp" type="number" min="1" placeholder="1500">
+ <div class="err" id="me"></div>
+ <button class="btn" id="ms">Publish listing</button><button class="ghost" id="mx" style="width:100%;margin-top:8px;color:var(--tx);background:var(--g3)">Cancel</button>
+</div></div>
+
+<script src="script.js"></script></body></html>
